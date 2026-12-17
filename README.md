@@ -1,4 +1,4 @@
-# 黄色雨伞 · Yellow Umbrella
+# 咪咪和小刺猬的黄色雨伞 · Yellow Umbrella
 
 A bilingual (Chinese–English) read-aloud picture book about a little hedgehog and his yellow umbrella. By 晨霞子.
 
