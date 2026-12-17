@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>黄色雨伞 · Yellow Umbrella</title>
-<meta name="claude:search" content="A bilingual Chinese-English read-aloud picture book about a little hedgehog with a yellow umbrella on a rainy day. Readers turn eight watercolor pages, hear each sentence read aloud with highlighting, switch between Chinese, English or both, tap vocabulary words, and answer a question on each page. Looks like a gentle storybook reader for young children.">
+<title>咪咪和小刺猬的黄色雨伞 · Mimi and the Little Hedgehog</title>
+<meta name="claude:search" content="A bilingual Chinese-English read-aloud picture book, told by Mimi the cat, about her friend the little hedgehog with a yellow umbrella on a rainy day. Readers turn eight watercolor pages, hear each sentence read aloud with highlighting, switch between Chinese, English or both, tap vocabulary words, and answer a question on each page. Looks like a gentle storybook reader for young children.">
 
 <style>
 *{box-sizing:border-box}
@@ -65,7 +65,7 @@ small{font-size:14px;letter-spacing:1px}
 @media(prefers-color-scheme:dark){:root{--ink:#faf4df;--paper:#223430;--bg:#162622;--wash:#344a44;--muted:#d0dcd4;--line:#516760}select{color-scheme:dark}}
 </style></head>
 <body><main>
-<header><div class="row"><svg width="46" height="52" viewBox="0 0 48 52" aria-hidden="true"><g transform="rotate(14 24 26)"><path d="M24 3V42a5 5 0 0 1-10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path fill="#efac17" d="M2 27a22 22 0 0 1 44 0Q39 21 32 27Q24 21 16 27Q9 21 2 27"/><path fill="#ffda55" d="M16 27Q16 9 24 5Q32 9 32 27Q24 21 16 27"/></g></svg><h1>黄色雨伞<small lang="en">Yellow Umbrella</small></h1></div>
+<header><div class="row"><svg width="46" height="52" viewBox="0 0 48 52" aria-hidden="true"><g transform="rotate(14 24 26)"><path d="M24 3V42a5 5 0 0 1-10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path fill="#efac17" d="M2 27a22 22 0 0 1 44 0Q39 21 32 27Q24 21 16 27Q9 21 2 27"/><path fill="#ffda55" d="M16 27Q16 9 24 5Q32 9 32 27Q24 21 16 27"/></g></svg><h1>咪咪和小刺猬的黄色雨伞<small>咪咪讲故事 · 01 · Mimi's Story</small></h1></div>
 <button id="settings">声音 · Voice</button></header>
 <article id="book">
 <button id="art" aria-label="朗读本页 · Read page"><img id="picture" alt=""></button>
@@ -81,7 +81,7 @@ small{font-size:14px;letter-spacing:1px}
 <div id="answer" hidden></div>
 <div id="words"></div>
 </aside>
-<div id="end" hidden>☀ 故事读完啦！ · The End　<button class="gold" id="again">再读一次 · Restart</button></div>
+<div id="end" hidden>☀ 咪咪：故事讲完啦！ · Mimi: The End!　<button class="gold" id="again">再读一次 · Restart</button></div>
 <dialog id="voices"><form method="dialog">
 <label>普通话 · Mandarin<select id="zh"></select></label>
 <label>英语 · English<select id="en"></select></label>
@@ -298,7 +298,7 @@ function render(){
     }
     $('story').append(line);
   }
-  show('question',pair(p.q,p.qe));
+  show('question',pair('咪咪问：'+p.q,'Mimi asks: '+p.qe));
   const split=p.a.search(/[A-Za-z]/);
   const answers=pair(p.a.slice(0,split),p.a.slice(split));
   show('answer',answers);
