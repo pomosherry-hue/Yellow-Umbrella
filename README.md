@@ -23,4 +23,4 @@ Book 02 of the series: the little hedgehog and the blue ocean (colour: shades of
 
 - `blue-ocean/index.html` — the book: 8 pages, narration, vocabulary, questions
 - `blue-ocean/images/` — page illustrations (s1–s8)
-- `blue-ocean/audio/` — Mandarin and English narration (zh0–zh7, en0–en7). The original Mandarin opening is preserved. The other 15 clips use [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) at 0.91× speed via sherpa-onnx (speaker 47 for Mandarin and 3 for English).
+- `blue-ocean/audio/` — Mandarin and English narration (zh0–zh7, en0–en7). All 16 narration clips are complete, recorded with HeyGen (Mandarin: Xiulan - Warm & Kind; English: Hallie - Gentle & Expressive).
