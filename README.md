@@ -2,7 +2,7 @@
 
 A bilingual (Chinese–English) read-aloud picture book about a little hedgehog and his yellow umbrella. By 晨霞子.
 
-**[打开绘本 · Read and listen](https://pomosherry-hue.github.io/yellow-umbrella/)**
+**[打开绘本 · Read and listen](https://yellow-umbrella-story.funnyquail8.chatgpt.site)**
 
 扫码听中英文故事 · Scan to listen in Mandarin and English.
 
