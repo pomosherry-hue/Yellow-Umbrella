@@ -45,7 +45,12 @@ aside{max-width:800px;margin:auto;border-top:1px solid var(--line);padding:16px 
 #ask [lang=en]{font-weight:400;color:var(--muted)}
 #ask:after{content:"＋";font-size:23px}
 #ask[aria-expanded=true]:after{content:"−"}
-#answer{background:var(--wash);padding:14px;border-radius:16px;margin-top:12px}
+#answer{background:var(--wash);padding:14px;border-radius:16px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+#answer[hidden]{display:none}
+#askrow{display:flex;align-items:center;gap:8px}
+#ask{flex:1;width:auto}
+.speak{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}
+.speak svg{width:22px;height:22px;pointer-events:none}
 #words{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 #words button{font-size:15px}
 dialog{background:var(--paper);color:inherit;border:none;border-radius:20px;width:min(92%,420px);padding:24px}
@@ -77,8 +82,8 @@ small{font-size:14px;letter-spacing:1px}
 <div id="status" role="status"></div>
 <nav aria-label="翻页 · Pages"><button id="prev" aria-label="上一页 · Previous">‹</button><div id="dots"></div><button id="next" aria-label="下一页 · Next">›</button></nav>
 <aside>
-<button id="ask" aria-controls="answer" aria-expanded="false"><span id="question"></span></button>
-<div id="answer" hidden></div>
+<div id="askrow"><button id="ask" aria-controls="answer" aria-expanded="false"><span id="question"></span></button><button type="button" class="speak" id="askSpeak" aria-label="听咪咪的问题 · Hear Mimi's question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div id="answer" hidden role="button" tabindex="0" aria-label="听答案 · Hear the answer"></div>
 <div id="words"></div>
 </aside>
 <div id="end" hidden>☀ 咪咪：故事讲完啦！ · Mimi: The End!　<button class="gold" id="again">再读一次 · Restart</button></div>
@@ -254,6 +259,18 @@ function play(parts,kind='single'){
   }
   speak();
 }
+// HeyGen clips for Mimi's question/answer and vocabulary: ZH then EN in bilingual mode.
+function clipParts(src,zh,en){
+  return pair(zh,en).map(([key,text])=>({key,src:src(key),nodes:[],fallback:[[key,text]]}));
+}
+function questionParts(){
+  const p=P[page];
+  return clipParts(key=>'audio/mimi_q_'+key+page+'.mp3','咪咪问：'+p.q,'Mimi asks: '+p.qe);
+}
+function answerParts(){
+  const a=P[page].a, split=a.search(/[A-Za-z]/);
+  return clipParts(key=>'audio/mimi_a_'+key+page+'.mp3',a.slice(0,split),a.slice(split));
+}
 function pair(zh,en){
   return Object.entries({zh,en}).filter(([key])=>['both',key].includes($('mode').value));
 }
@@ -302,6 +319,14 @@ function render(){
   const split=p.a.search(/[A-Za-z]/);
   const answers=pair(p.a.slice(0,split),p.a.slice(split));
   show('answer',answers);
+  const ansText=document.createElement('span');
+  ansText.append(...$('answer').children);
+  const ansIcon=document.createElement('span');
+  ansIcon.className='speak';
+  ansIcon.setAttribute('aria-hidden','true');
+  ansIcon.style.background='none';
+  ansIcon.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  $('answer').append(ansText,ansIcon);
   $('answer').hidden=true;
   $('ask').setAttribute('aria-expanded','false');
   $('ask').onclick=()=>{
@@ -309,14 +334,23 @@ function render(){
     const open=$('answer').hidden;
     $('answer').hidden=!open;
     $('ask').setAttribute('aria-expanded',open);
-    if(open)play(answers.slice());
+    if(open)play(questionParts());
   };
-  $('words').replaceChildren(...vocab[page].map(word=>{
+  $('askSpeak').onclick=e=>{
+    e.stopPropagation();
+    play(questionParts());
+  };
+  // Answer box: tap to hear Mimi's answer.
+  const answerBox=$('answer');
+  answerBox.onclick=()=>play(answerParts());
+  answerBox.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();play(answerParts());}
+  };
+  $('words').replaceChildren(...vocab[page].map((word,i)=>{
     const button=document.createElement('button');
     const parts=pair(...word.split('|'));
     button.textContent=parts.map(x=>x[1]).join(' · ');
-    button.disabled=!supported;
-    button.onclick=()=>play(parts.slice());
+    button.onclick=()=>play(clipParts(key=>'audio/w_'+key+'_'+page+'_'+i+'.mp3',...word.split('|')));
     return button;
   }));
 }
