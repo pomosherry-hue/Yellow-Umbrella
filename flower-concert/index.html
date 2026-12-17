@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咪咪和小刺猬的花儿音乐会 · The Flowers&#x27; Concert</title>
+<meta name="description" content="咪咪讲故事 11：咪咪和小刺猬的花儿音乐会。中英双语有声绘本。A bilingual Chinese-English read-aloud picture book, told by Mimi: The Flowers&#x27; Concert.">
+
+<style>
+*{box-sizing:border-box}
+:root{--ink:#522838;--paper:#fffdf8;--line:#e0c1bf;--muted:#865667;--wash:#f3e1da;--bg:#f9eee8}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:2vh 0 4vh}
+header,nav,.row,.tools{display:flex;align-items:center;gap:10px}
+header,nav{justify-content:space-between}
+header{padding:8px 0 20px}
+h1{font:700 clamp(20px,3vw,30px) Georgia,serif;margin:0}
+small{display:block;letter-spacing:2px;font:italic 17px Georgia;color:var(--muted)}
+button,select{font:inherit;font-weight:600;color:inherit;cursor:pointer;border:0;background:var(--wash);min-height:44px;border-radius:24px;padding:8px 16px}
+button:hover{filter:brightness(.94)}
+:focus-visible{outline:3px solid #cf306b;outline-offset:2px}
+:disabled{opacity:.42;cursor:default}
+article{background:var(--paper);border-radius:26px;box-shadow:0 8px 32px #4836120d;overflow:hidden;display:grid;grid-template-columns:56% 44%;align-items:center;touch-action:pan-y pinch-zoom}
+#art{padding:0;border-radius:0;background:none;width:100%;display:block}
+img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain}
+section{padding:clamp(18px,3vw,40px)}
+#mode{font-size:15px;max-width:100%;padding:6px 12px}
+#story{margin:20px 0;font:600 clamp(21px,2vw,28px)/1.6 Georgia,serif}
+p{margin:8px 0;text-wrap:pretty}
+[lang=en]{font-family:Georgia,serif}
+#story [lang=en]{font-weight:400;color:var(--muted);font-size:.9em}
+.active{background:#f4cbc8;color:#522838!important;border-radius:5px}
+.tools button{flex:1;padding:10px 5px}
+.gold{background:#efb8cd;color:#431e2c}
+.green{background:#a52755;color:white}
+nav{margin:14px auto;max-width:680px}
+nav>button{font-size:24px;width:48px;padding:0}
+#dots{display:flex;flex:1;justify-content:center}
+#dots button{background:none;width:min(8vw,42px);padding:0}
+#dots button:after{content:"";display:block;margin:auto;width:9px;height:9px;border-radius:9px;background:var(--muted);opacity:.45}
+#dots [aria-current]:after{background:#cf306b;width:80%;opacity:1}
+aside{max-width:800px;margin:auto;border-top:1px solid var(--line);padding:16px 0}
+#ask{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;padding:0;gap:10px;font-size:18px}
+#ask span span,#answer span{display:block}
+#ask [lang=en]{font-weight:400;color:var(--muted)}
+#ask:after{content:"＋";font-size:23px}
+#ask[aria-expanded=true]:after{content:"−"}
+#answer{background:var(--wash);padding:14px;border-radius:16px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+#answer[hidden]{display:none}
+#askrow{display:flex;align-items:center;gap:8px}
+#ask{flex:1;width:auto}
+.speak{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}
+.speak svg{width:22px;height:22px;pointer-events:none}
+#words{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#words button{font-size:15px}
+dialog{background:var(--paper);color:inherit;border:none;border-radius:20px;width:min(92%,420px);padding:24px}
+dialog::backdrop{background:#52283870}
+label,dialog select{display:block;width:100%;margin:10px 0}
+#end{text-align:center;margin:14px}
+#status{text-align:center}
+@media(max-width:850px){
+main{max-width:620px;padding-top:4px}
+article{display:block;border-radius:18px}
+header{padding-bottom:10px}
+section{padding:12px 16px 16px}
+#story{margin:10px 0 16px;font-size:21px}
+nav{margin:6px auto}
+small{font-size:14px;letter-spacing:1px}
+}
+@media(prefers-color-scheme:dark){:root{--ink:#f7eef1;--paper:#352229;--bg:#23151a;--wash:#4e323c;--muted:#d9bfc9;--line:#724f5c}select{color-scheme:dark}}
+</style></head>
+<body><main>
+<header><div class="row"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="#f6dbe5"/><ellipse cx="26" cy="16" rx="5" ry="8" transform="rotate(0 26 26)" fill="#cf306b"/><ellipse cx="26" cy="16" rx="5" ry="8" transform="rotate(60 26 26)" fill="#e07ba0"/><ellipse cx="26" cy="16" rx="5" ry="8" transform="rotate(120 26 26)" fill="#cf306b"/><ellipse cx="26" cy="16" rx="5" ry="8" transform="rotate(180 26 26)" fill="#e07ba0"/><ellipse cx="26" cy="16" rx="5" ry="8" transform="rotate(240 26 26)" fill="#cf306b"/><ellipse cx="26" cy="16" rx="5" ry="8" transform="rotate(300 26 26)" fill="#e07ba0"/><circle cx="26" cy="26" r="4.6" fill="#f2c14e"/><path d="M40 9v8" stroke="#5a4a3a" stroke-width="1.6"/><ellipse cx="38.4" cy="17" rx="2.2" ry="1.6" fill="#5a4a3a"/><path d="M40 9l5 1.4V12" fill="none" stroke="#5a4a3a" stroke-width="1.6"/></svg><h1>咪咪和小刺猬的花儿音乐会<small>咪咪讲故事 · 11 · Mimi's Story</small></h1></div>
+<button id="settings">声音 · Voice</button></header>
+<article id="book">
+<button id="art" aria-label="朗读本页 · Read page"><img id="picture" alt=""></button>
+<section>
+<div class="row" style="justify-content:space-between"><select id="mode" aria-label="语言 · Language"><option value="both">双语 · Both</option><option value="zh">中文</option><option value="en">English</option></select><b id="count" aria-live="polite"></b></div>
+<div id="story"></div>
+<div class="tools"><button id="read" class="gold">▶ 朗读 · Read</button><button id="auto" class="green">自动读 · Auto</button></div>
+</section></article>
+<div id="status" role="status"></div>
+<nav aria-label="翻页 · Pages"><button id="prev" aria-label="上一页 · Previous">‹</button><div id="dots"></div><button id="next" aria-label="下一页 · Next">›</button></nav>
+<aside>
+<div id="askrow"><button id="ask" aria-controls="answer" aria-expanded="false"><span id="question"></span></button><button type="button" class="speak" id="askSpeak" aria-label="听咪咪的问题 · Hear Mimi's question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div id="answer" hidden role="button" tabindex="0" aria-label="听答案 · Hear the answer"></div>
+<div id="words"></div>
+</aside>
+<div id="end" hidden>🌙 咪咪：故事讲完啦！ · Mimi: The End!　<button class="gold" id="again">再读一次 · Restart</button></div>
+<dialog id="voices"><form method="dialog">
+<label>普通话 · Mandarin<select id="zh"></select></label>
+<label>英语 · English<select id="en"></select></label>
+<label>语速 · Speed<select id="speed"><option value=".7">慢 · Slow</option><option value=".85" selected>轻柔 · Gentle</option><option value="1">正常 · Normal</option></select></label>
+<button class="gold">完成 · Done</button></form></dialog>
+</main><script>
+const P=[
+ {zh:"春天的花园里，花儿们要开音乐会了。小刺猬来听歌。",en:"In the spring garden, the flowers are going to have a concert. The little hedgehog comes to listen.",q:"花儿们要做什么？",qe:"What are the flowers going to do?",a:"开音乐会！Have a concert!"},
+ {zh:"红花唱得响亮，黄花唱得轻快。蓝色的花，唱得慢慢的。",en:"The red flowers sing loudly, and the yellow flowers sing brightly. The blue flowers sing slowly.",q:"蓝色的花唱得快，还是慢？",qe:"Do the blue flowers sing fast or slowly?",a:"慢慢的！Slowly!"},
+ {zh:"花儿唱歌，啦啦啦。角落里，还有几朵小小的花，轻轻地哼着。",en:"Flowers singing, la la la. In the corner, a few tiny flowers are humming softly.",q:"小小的花唱得大声，还是轻轻的？",qe:"Do the tiny flowers sing loudly or softly?",a:"轻轻的！Softly!"},
+ {zh:"花儿唱歌，啦啦啦。红花说：“小声的花，不要唱了，跟我一样大声！”……突然——",en:"Flowers singing, la la la. The red flower says, \"Quiet flowers, stop singing softly and sing loudly like me!\"… Suddenly—",q:"猜一猜，接下来会怎么样？",qe:"Guess! What will happen next?",a:"翻页看看！Turn the page!"},
+ {zh:"哎呀！小小的花不唱了，悄悄低下了头。花园里，一下子安静了。",en:"Oh no! The tiny flowers stop singing and quietly lower their heads. Suddenly, the garden is quiet.",q:"小小的花为什么不唱了？",qe:"Why do the tiny flowers stop singing?",a:"她们难过了！They feel sad!"},
+ {zh:"小刺猬说：“大声的歌好听，轻轻的歌也好听。给小小的花留个位置吧。”",en:"The little hedgehog says, \"Loud songs are lovely, and soft songs are lovely too. Let's make room for the tiny flowers.\"",q:"小刺猬请大家给谁留个位置？",qe:"Who does the little hedgehog ask everyone to make room for?",a:"给小小的花！For the tiny flowers!"},
+ {zh:"花儿唱歌，啦啦啦。大声的、轻轻的，红的、黄的、蓝的、粉的、紫的，一起唱，真和谐。",en:"Flowers singing, la la la. Loud and soft, red, yellow, blue, pink, and purple sing together in harmony.",q:"花儿们一起唱，怎么样？",qe:"How does it sound when the flowers sing together?",a:"真和谐！So harmonious!"},
+ {zh:"音乐会结束了。大声的花和轻轻的花，挤在一起，开成了美丽的花园。",en:"The concert is over. Loud flowers and soft flowers huddle together and bloom into a beautiful garden.",q:"轻轻的小小花，也在花园里唱歌了吗？",qe:"Are the soft tiny flowers singing in the garden too?",a:"在唱！大家一起唱！Yes! Everyone sings together!"}
+];
+
+const vocab=[
+  ["春天|spring","花儿|flowers","音乐会|concert"],
+  ["响亮|loudly","轻快|brightly","慢慢的|slowly"],
+  ["角落|corner","小小的花|tiny flowers","轻轻地|softly"],
+  ["小声|softly","大声|loudly","突然|suddenly"],
+  ["不唱了|stop singing","低下了头|lower their heads","安静|quiet"],
+  ["好听|lovely","留个位置|make room","小小的花|tiny flowers"],
+  ["大声|loud","粉的|pink","和谐|harmony"],
+  ["结束|over","轻轻的|soft","美丽|beautiful"]
+];
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis;
+const supported=!!(synth && window.SpeechSynthesisUtterance);
+let page=0, session=0, timer, playing='', voices=[];
+const languages={zh:'zh-CN',en:'en-US'};
+const saved={};
+try{Object.assign(saved,JSON.parse(localStorage.getItem('fc-voices')))}catch{}
+function save(){
+  try{localStorage.setItem('fc-voices',JSON.stringify(saved))}catch{}
+}
+const FEM={zh:['Lili','莉莉','Tingting','婷婷','Yu-shu','Meijia','美佳','Xiaoxiao','晓晓','Xiaoyi','Huihui','Yaoyao','Sinji','Google 普通话','Google 國語'],en:['Ava','Samantha','Allison','Susan','Karen','Moira','Tessa','Serena','Zoe','Joelle','Nicky','Aria','Jenny','Zira','Google US English','Google UK English Female']};
+const MALE=/\b(Daniel|Alex|Fred|Tom|Aaron|Arthur|Rishi|Ralph|Gordon|Guy|David|Mark|Li-mu|Yunxi|Yunyang|Kangkang|Male)\b/i;
+// Lower score = more natural female voice; used as the default when nothing is saved.
+function score(v,key){
+  const n=FEM[key].findIndex(f=>v.name.includes(f));
+  let s=n<0?50:n;
+  if(/Premium|高级/i.test(v.name))s-=100;else if(/Enhanced|增强|Natural|Neural/i.test(v.name))s-=60;
+  if(MALE.test(v.name))s+=200;
+  return s;
+}
+function loadVoices(){
+  voices=synth.getVoices();
+  for(const key of ['zh','en']){
+    const select=$(key);
+    select.replaceChildren(new Option('系统默认 · Default',''));
+    for(const voice of voices.filter(v=>v.lang.startsWith(key))){
+      select.add(new Option(voice.name+' · '+voice.lang,voice.name));
+    }
+    const best=voices.filter(v=>v.lang.startsWith(key)).sort((a,b)=>score(a,key)-score(b,key))[0];
+    select.value=saved[key]||best?.name||'';
+    if(select.selectedIndex<0)select.selectedIndex=0;
+  }
+}
+if(supported){
+  loadVoices();
+  synth.onvoiceschanged=loadVoices;
+}else{
+  $('status').textContent='此浏览器不支持朗读 · Audio unavailable in this browser';
+  $('status').textContent+=' · 故事配音仍可播放 · Story narration still plays';
+}
+$('settings').onclick=()=>{stop();$('voices').showModal()};
+$('voices').onclose=()=>stop();
+for(const key of ['zh','en','speed','mode']){
+  if(['speed','mode'].includes(key)&&saved[key])$(key).value=saved[key];
+  $(key).onchange=()=>{
+    stop();
+    saved[key]=$(key).value;
+    save();
+    if(key==='mode')render();
+    if(languages[key])play([[key,key==='zh'?'你好，我是小刺猬！':"Hello, I'm the little hedgehog!"]]);
+  };
+}
+function controls(kind){
+  playing=kind;
+  $('read').textContent=kind&&kind!=='auto'?'■ 停止 · Stop':'▶ 朗读 · Read';
+  $('auto').textContent=kind==='auto'?'■ 停止 · Stop':'自动读 · Auto';
+  $('auto').setAttribute('aria-pressed',kind==='auto');
+}
+function clearHighlight(){
+  document.querySelectorAll('.active').forEach(el=>el.classList.remove('active'));
+}
+// One reusable player: iOS allows later plays once a tap has started it.
+const player=new Audio();
+player.preload='auto';
+function stop(){
+  session++;
+  player.pause();
+  player.onended=player.onerror=null;
+  clearTimeout(timer);
+  clearHighlight();
+  controls('');
+  if(supported){
+    synth.cancel();
+    $('status').textContent='';
+  }
+}
+// Only callbacks from the current reading session may turn a page.
+function play(parts,kind='single'){
+  stop();
+  const token=session;
+  controls(kind);
+  function fail(){
+    if(token!==session)return;
+    stop();
+    $('status').textContent='朗读失败，请尝试其他声音 · Try a different voice';
+  }
+  function speak(){
+    if(token!==session)return;
+    clearHighlight();
+    if(!parts.length){
+      if(kind!=='auto'||page===P.length-1)return stop();
+      timer=setTimeout(()=>{
+        if(token!==session)return;
+        page++;
+        render();
+        parts=storyParts();
+        speak();
+      },1600);
+      return;
+    }
+    const part=parts.shift();
+    // HeyGen narration: play the recorded line; on failure fall back to device speech for its sentences.
+    if(part.src){
+      clearTimeout(timer);
+      part.nodes.forEach(n=>n.classList.add('active'));
+      const next=()=>{
+        if(token!==session)return;
+        player.onended=player.onerror=null;
+        clearTimeout(timer);
+        const pause=parts[0]&&parts[0].key&&parts[0].key!==part.key?620:320;
+        timer=setTimeout(speak,pause);
+      };
+      const fallback=()=>{
+        if(token!==session)return;
+        player.onended=player.onerror=null;
+        clearHighlight();
+        parts.unshift(...part.fallback);
+        speak();
+      };
+      player.onended=next;
+      player.onerror=fallback;
+      player.src=part.src;
+      player.playbackRate=Number($('speed').value)/0.85;
+      player.play().catch(fallback);
+      return;
+    }
+    if(!supported){speak();return}
+    const [key,text,node]=part;
+    node?.classList.add('active');
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=languages[key];
+    u.rate=Number($('speed').value);
+    const voice=voices.find(v=>v.name===$(key).value&&v.lang.startsWith(key));
+    if(voice)u.voice=voice;
+    u.onend=()=>{
+      if(token!==session)return;
+      clearTimeout(timer);
+      timer=setTimeout(speak,320);
+    };
+    u.onerror=fail;
+    timer=setTimeout(fail,30000);
+    try{synth.speak(u)}catch{fail()}
+  }
+  speak();
+}
+// HeyGen clips for Mimi's question/answer and vocabulary: ZH then EN in bilingual mode.
+function clipParts(src,zh,en){
+  return pair(zh,en).map(([key,text])=>({key,src:src(key),nodes:[],fallback:[[key,text]]}));
+}
+function questionParts(){
+  const p=P[page];
+  return clipParts(key=>'audio/mimi_q_'+key+page+'.mp3','咪咪问：'+p.q,'Mimi asks: '+p.qe);
+}
+function answerParts(){
+  const a=P[page].a, split=a.search(/[A-Za-z]/);
+  return clipParts(key=>'audio/mimi_a_'+key+page+'.mp3',a.slice(0,split),a.slice(split));
+}
+function pair(zh,en){
+  return Object.entries({zh,en}).filter(([key])=>['both',key].includes($('mode').value));
+}
+function show(id,parts){
+  $(id).replaceChildren(...parts.map(([key,text])=>{
+    const span=document.createElement('span');
+    span.lang=key==='zh'?'zh-CN':'en';
+    span.textContent=text;
+    return span;
+  }));
+}
+function storyParts(){
+  // One recorded clip per language line: audio/zh0.mp3 … audio/en7.mp3
+  return [...$('story').querySelectorAll('p')].map(line=>{
+    const key=line.lang.slice(0,2),spans=[...line.children];
+    return {key,src:'audio/'+key+page+'.mp3',nodes:spans,fallback:spans.map(el=>[key,el.textContent,el])};
+  });
+}
+const dots=P.map((_,i)=>{
+  const dot=document.createElement('button');
+  dot.setAttribute('aria-label','第'+(i+1)+'页 · Page '+(i+1));
+  dot.onclick=()=>go(i);
+  $('dots').append(dot);
+  return dot;
+});
+function render(){
+  const p=P[page];
+  $('picture').src='images/s'+(page+1)+'.jpg';
+  $('count').textContent=(page+1)+' / '+P.length;
+  $('prev').disabled=page===0;
+  $('next').disabled=page===P.length-1;
+  $('end').hidden=page!==P.length-1;
+  dots.forEach((dot,i)=>i===page?dot.setAttribute('aria-current','page'):dot.removeAttribute('aria-current'));
+  $('story').replaceChildren();
+  for(const [key,text] of pair(p.zh.replaceAll('<br>',''),p.en)){
+    const line=document.createElement('p');
+    line.lang=key==='zh'?'zh-CN':'en';
+    for(const sentence of text.match(/[^。！.!?]+[。！.!?]*[”"]?\s*/g)||[text]){
+      const span=document.createElement('span');
+      span.textContent=sentence;
+      line.append(span);
+    }
+    $('story').append(line);
+  }
+  show('question',pair('咪咪问：'+p.q,'Mimi asks: '+p.qe));
+  const split=p.a.search(/[A-Za-z]/);
+  const answers=pair(p.a.slice(0,split),p.a.slice(split));
+  show('answer',answers);
+  const ansText=document.createElement('span');
+  ansText.append(...$('answer').children);
+  const ansIcon=document.createElement('span');
+  ansIcon.className='speak';
+  ansIcon.setAttribute('aria-hidden','true');
+  ansIcon.style.background='none';
+  ansIcon.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  $('answer').append(ansText,ansIcon);
+  $('answer').hidden=true;
+  $('ask').setAttribute('aria-expanded','false');
+  $('ask').onclick=()=>{
+    stop();
+    const open=$('answer').hidden;
+    $('answer').hidden=!open;
+    $('ask').setAttribute('aria-expanded',open);
+    if(open)play(questionParts());
+  };
+  $('askSpeak').onclick=e=>{
+    e.stopPropagation();
+    play(questionParts());
+  };
+  // Answer box: tap to hear Mimi's answer.
+  const answerBox=$('answer');
+  answerBox.onclick=()=>play(answerParts());
+  answerBox.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();play(answerParts());}
+  };
+  $('words').replaceChildren(...vocab[page].map((word,i)=>{
+    const button=document.createElement('button');
+    const parts=pair(...word.split('|'));
+    button.textContent=parts.map(x=>x[1]).join(' · ');
+    button.onclick=()=>play(clipParts(key=>'audio/w_'+key+'_'+page+'_'+i+'.mp3',...word.split('|')));
+    return button;
+  }));
+}
+function go(i){
+  stop();
+  page=Math.min(P.length-1,Math.max(0,i));
+  render();
+}
+$('read').onclick=$('art').onclick=()=>playing&&playing!=='auto'?stop():play(storyParts());
+$('auto').onclick=()=>playing==='auto'?stop():play(storyParts(),'auto');
+$('prev').onclick=()=>go(page-1);
+$('next').onclick=()=>go(page+1);
+$('again').onclick=()=>{go(0);$('book').scrollIntoView({block:'nearest'});$('read').focus()};
+addEventListener('keydown',e=>{
+  if(e.target.matches('select')||$('voices').open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight')go(page+1);
+  if(e.key==='ArrowLeft')go(page-1);
+  if(e.key==='Escape')stop();
+});
+let start;
+$('book').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+$('book').addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX;
+  const dy=e.changedTouches[0].clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){
+    if(e.cancelable)e.preventDefault();
+    go(page+(dx<0?1:-1));
+  }
+},{passive:false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render();
+</script></body></html>
