@@ -11,3 +11,5 @@ A bilingual (Chinese–English) read-aloud picture book about a little hedgehog 
 - `index.html` — the book: 8 pages, narration, sentence highlighting, vocabulary, questions
 - `images/` — page illustrations
 - `audio/` — Mandarin and English narration (zh0–zh7, en0–en7)
+
+小刺猬 · 晨霞子
