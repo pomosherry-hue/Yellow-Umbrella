@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咪咪和小刺猬的蓝色海洋 · The Little Hedgehog's Blue Ocean</title>
+<meta name="description" content="咪咪讲故事 02：小刺猬和蓝色海洋。中英双语有声绘本。A bilingual Chinese-English read-aloud picture book, told by Mimi, about the little hedgehog and the blue ocean.">
+
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d3a55;--paper:#fffdf8;--line:#d3e0ea;--muted:#4d6880;--wash:#e3eef7;--bg:#eef5fa}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:2vh 0 4vh}
+header,nav,.row,.tools{display:flex;align-items:center;gap:10px}
+header,nav{justify-content:space-between}
+header{padding:8px 0 20px}
+h1{font:700 clamp(20px,3vw,30px) Georgia,serif;margin:0}
+small{display:block;letter-spacing:2px;font:italic 17px Georgia;color:var(--muted)}
+button,select{font:inherit;font-weight:600;color:inherit;cursor:pointer;border:0;background:var(--wash);min-height:44px;border-radius:24px;padding:8px 16px}
+button:hover{filter:brightness(.94)}
+:focus-visible{outline:3px solid #2f7fc1;outline-offset:2px}
+:disabled{opacity:.42;cursor:default}
+article{background:var(--paper);border-radius:26px;box-shadow:0 8px 32px #4836120d;overflow:hidden;display:grid;grid-template-columns:56% 44%;align-items:center;touch-action:pan-y pinch-zoom}
+#art{padding:0;border-radius:0;background:none;width:100%;display:block}
+img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain}
+section{padding:clamp(18px,3vw,40px)}
+#mode{font-size:15px;max-width:100%;padding:6px 12px}
+#story{margin:20px 0;font:600 clamp(21px,2vw,28px)/1.6 Georgia,serif}
+p{margin:8px 0;text-wrap:pretty}
+[lang=en]{font-family:Georgia,serif}
+#story [lang=en]{font-weight:400;color:var(--muted);font-size:.9em}
+.active{background:#cfe8fb;color:#17324a!important;border-radius:5px}
+.tools button{flex:1;padding:10px 5px}
+.gold{background:#b9dcf5;color:#16324a}
+.green{background:#1f5d8f;color:white}
+nav{margin:14px auto;max-width:680px}
+nav>button{font-size:24px;width:48px;padding:0}
+#dots{display:flex;flex:1;justify-content:center}
+#dots button{background:none;width:min(8vw,42px);padding:0}
+#dots button:after{content:"";display:block;margin:auto;width:9px;height:9px;border-radius:9px;background:var(--muted);opacity:.45}
+#dots [aria-current]:after{background:#2f7fc1;width:80%;opacity:1}
+aside{max-width:800px;margin:auto;border-top:1px solid var(--line);padding:16px 0}
+#ask{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;padding:0;gap:10px;font-size:18px}
+#ask span span,#answer span{display:block}
+#ask [lang=en]{font-weight:400;color:var(--muted)}
+#ask:after{content:"＋";font-size:23px}
+#ask[aria-expanded=true]:after{content:"−"}
+#answer{background:var(--wash);padding:14px;border-radius:16px;margin-top:12px}
+#words{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#words button{font-size:15px}
+dialog{background:var(--paper);color:inherit;border:none;border-radius:20px;width:min(92%,420px);padding:24px}
+dialog::backdrop{background:#0f2a4270}
+label,dialog select{display:block;width:100%;margin:10px 0}
+#end{text-align:center;margin:14px}
+#status{text-align:center}
+@media(max-width:850px){
+main{max-width:620px;padding-top:4px}
+article{display:block;border-radius:18px}
+header{padding-bottom:10px}
+section{padding:12px 16px 16px}
+#story{margin:10px 0 16px;font-size:21px}
+nav{margin:6px auto}
+small{font-size:14px;letter-spacing:1px}
+}
+@media(prefers-color-scheme:dark){:root{--ink:#eef5fb;--paper:#1d3145;--bg:#122233;--wash:#2b4560;--muted:#c9dbea;--line:#46617a}select{color-scheme:dark}}
+</style></head>
+<body><main>
+<header><div class="row"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="#d6ebfa"/><path d="M6 30q5-6 10 0t10 0t10 0t10 0" fill="none" stroke="#2f7fc1" stroke-width="3" stroke-linecap="round"/><path d="M8 38q4.5-5 9 0t9 0t9 0t9 0" fill="none" stroke="#7fb6e0" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="16" r="6" fill="#fff4c9"/></svg><h1>咪咪和小刺猬的蓝色海洋<small>咪咪讲故事 · 02 · Mimi's Story</small></h1></div>
+<button id="settings">声音 · Voice</button></header>
+<article id="book">
+<button id="art" aria-label="朗读本页 · Read page"><img id="picture" alt=""></button>
+<section>
+<div class="row" style="justify-content:space-between"><select id="mode" aria-label="语言 · Language"><option value="both">双语 · Both</option><option value="zh">中文</option><option value="en">English</option></select><b id="count" aria-live="polite"></b></div>
+<div id="story"></div>
+<div class="tools"><button id="read" class="gold">▶ 朗读 · Read</button><button id="auto" class="green">自动读 · Auto</button></div>
+</section></article>
+<div id="status" role="status"></div>
+<nav aria-label="翻页 · Pages"><button id="prev" aria-label="上一页 · Previous">‹</button><div id="dots"></div><button id="next" aria-label="下一页 · Next">›</button></nav>
+<aside>
+<button id="ask" aria-controls="answer" aria-expanded="false"><span id="question"></span></button>
+<div id="answer" hidden></div>
+<div id="words"></div>
+</aside>
+<div id="end" hidden>🌙 咪咪：故事讲完啦！ · Mimi: The End!　<button class="gold" id="again">再读一次 · Restart</button></div>
+<dialog id="voices"><form method="dialog">
+<label>普通话 · Mandarin<select id="zh"></select></label>
+<label>英语 · English<select id="en"></select></label>
+<label>语速 · Speed<select id="speed"><option value=".7">慢 · Slow</option><option value=".85" selected>轻柔 · Gentle</option><option value="1">正常 · Normal</option></select></label>
+<button class="gold">完成 · Done</button></form></dialog>
+</main><script>
+const P=[
+ {zh:"今天风好大，小刺猬心里乱糟糟的。他来到浅蓝色的海边。",en:"The wind is noisy, and the little hedgehog feels restless. He walks to the pale blue shore.",q:"小刺猬现在开心吗，还是有点烦？",qe:"Is the little hedgehog happy or a little restless?",a:"有点烦！A little restless."},
+ {zh:"浪花轻轻亲了亲小脚丫。<br>蓝色的海浪，哗啦哗啦。",en:"A tiny wave kisses his little paws. Blue ocean waves, swish, swash.",q:"浅浅的海水是什么颜色？",qe:"What color is the shallow water?",a:"浅浅的青蓝色！Clear light blue!"},
+ {zh:"往远处看，海水变成了更深的蔚蓝。<br>蓝色的海浪，哗啦哗啦。",en:"Further out, the water turns a deeper, brighter blue. Blue ocean waves, swish, swash.",q:"远处的海水比脚边浅，还是深？",qe:"Is the water further out lighter or deeper?",a:"更深！Deeper!"},
+ {zh:"蓝色的海浪，哗啦哗啦。<br>礁石后面，好像有什么在发抖……突然——",en:"Blue ocean waves, swish, swash. Behind a rock, something is shivering… Suddenly—",q:"猜一猜，礁石后面藏着谁？",qe:"Guess! Who is hiding behind the rock?",a:"翻页看看！Turn the page!"},
+ {zh:"啪嗒！是一只迷路的小海龟。<br>它怕大浪，不敢回家。",en:"Plop! It's a little lost sea turtle. He's scared of the big waves and afraid to swim home.",q:"小海龟为什么不敢下水？",qe:"Why is the little turtle afraid to swim?",a:"它怕大浪！He's scared of the big waves."},
+ {zh:"小刺猬陪它坐下，闭上眼睛。<br>“别怕，听——像大海一样慢慢呼吸。”",en:"The little hedgehog sits beside him and closes his eyes. \"Don't worry. Listen—breathe slowly, just like the sea.\"",q:"小刺猬教小海龟怎么让自己安静下来？",qe:"How does the little hedgehog help the little turtle feel calm?",a:"闭上眼睛，慢慢呼吸！Close your eyes and breathe slowly."},
+ {zh:"呼——心安静了，浪也温柔了。<br>蓝色的海浪，哗啦哗啦，送小海龟回家。",en:"Whoosh—their hearts grow still, and the waves grow gentle. Blue ocean waves, swish, swash, carrying the little turtle home.",q:"小海龟心里安静下来以后，海浪变得怎么样了？",qe:"When the little turtle feels calm, what do the waves feel like?",a:"变温柔了！Gentle!"},
+ {zh:"浅蓝、蔚蓝、深蓝，大海把吵闹都轻轻抱住。<br>小刺猬的心里，也装满了一片安静的蓝。",en:"Pale blue, bright blue, deep blue—the ocean holds every noisy thought. Inside the little hedgehog's heart, there is a quiet blue sea too.",q:"今天我们一共看见了哪些蓝色？",qe:"What shades of blue did we see today?",a:"浅蓝、蔚蓝，还有深蓝！Pale blue, bright blue, and deep blue!"}
+];
+
+const vocab=[
+  ['海边|shore','浅蓝|pale blue','风|wind'],
+  ['浪花|wave','脚丫|paws','哗啦|swish'],
+  ['远处|further out','蔚蓝|bright blue','更深|deeper'],
+  ['礁石|rock','发抖|shiver','突然|suddenly'],
+  ['小海龟|sea turtle','迷路|lost','害怕|scared'],
+  ['闭上眼睛|close eyes','呼吸|breathe','慢慢|slowly'],
+  ['安静|still','温柔|gentle','回家|go home'],
+  ['深蓝|deep blue','宁静|quiet','心里|inside the heart']
+];
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis;
+const supported=!!(synth && window.SpeechSynthesisUtterance);
+let page=0, session=0, timer, playing='', voices=[];
+const languages={zh:'zh-CN',en:'en-US'};
+const saved={};
+try{Object.assign(saved,JSON.parse(localStorage.getItem('bo-voices')))}catch{}
+function save(){
+  try{localStorage.setItem('bo-voices',JSON.stringify(saved))}catch{}
+}
+const FEM={zh:['Lili','莉莉','Tingting','婷婷','Yu-shu','Meijia','美佳','Xiaoxiao','晓晓','Xiaoyi','Huihui','Yaoyao','Sinji','Google 普通话','Google 國語'],en:['Ava','Samantha','Allison','Susan','Karen','Moira','Tessa','Serena','Zoe','Joelle','Nicky','Aria','Jenny','Zira','Google US English','Google UK English Female']};
+const MALE=/\b(Daniel|Alex|Fred|Tom|Aaron|Arthur|Rishi|Ralph|Gordon|Guy|David|Mark|Li-mu|Yunxi|Yunyang|Kangkang|Male)\b/i;
+// Lower score = more natural female voice; used as the default when nothing is saved.
+function score(v,key){
+  const n=FEM[key].findIndex(f=>v.name.includes(f));
+  let s=n<0?50:n;
+  if(/Premium|高级/i.test(v.name))s-=100;else if(/Enhanced|增强|Natural|Neural/i.test(v.name))s-=60;
+  if(MALE.test(v.name))s+=200;
+  return s;
+}
+function loadVoices(){
+  voices=synth.getVoices();
+  for(const key of ['zh','en']){
+    const select=$(key);
+    select.replaceChildren(new Option('系统默认 · Default',''));
+    for(const voice of voices.filter(v=>v.lang.startsWith(key))){
+      select.add(new Option(voice.name+' · '+voice.lang,voice.name));
+    }
+    const best=voices.filter(v=>v.lang.startsWith(key)).sort((a,b)=>score(a,key)-score(b,key))[0];
+    select.value=saved[key]||best?.name||'';
+    if(select.selectedIndex<0)select.selectedIndex=0;
+  }
+}
+if(supported){
+  loadVoices();
+  synth.onvoiceschanged=loadVoices;
+}else{
+  $('status').textContent='此浏览器不支持朗读 · Audio unavailable in this browser';
+  $('status').textContent+=' · 故事配音仍可播放 · Story narration still plays';
+}
+$('settings').onclick=()=>{stop();$('voices').showModal()};
+$('voices').onclose=()=>stop();
+for(const key of ['zh','en','speed','mode']){
+  if(['speed','mode'].includes(key)&&saved[key])$(key).value=saved[key];
+  $(key).onchange=()=>{
+    stop();
+    saved[key]=$(key).value;
+    save();
+    if(key==='mode')render();
+    if(languages[key])play([[key,key==='zh'?'你好，我是小刺猬！':"Hello, I'm the little hedgehog!"]]);
+  };
+}
+function controls(kind){
+  playing=kind;
+  $('read').textContent=kind&&kind!=='auto'?'■ 停止 · Stop':'▶ 朗读 · Read';
+  $('auto').textContent=kind==='auto'?'■ 停止 · Stop':'自动读 · Auto';
+  $('auto').setAttribute('aria-pressed',kind==='auto');
+}
+function clearHighlight(){
+  document.querySelectorAll('.active').forEach(el=>el.classList.remove('active'));
+}
+// One reusable player: iOS allows later plays once a tap has started it.
+const player=new Audio();
+player.preload='auto';
+function stop(){
+  session++;
+  player.pause();
+  player.onended=player.onerror=null;
+  clearTimeout(timer);
+  clearHighlight();
+  controls('');
+  if(supported){
+    synth.cancel();
+    $('status').textContent='';
+  }
+}
+// Only callbacks from the current reading session may turn a page.
+function play(parts,kind='single'){
+  stop();
+  const token=session;
+  controls(kind);
+  function fail(){
+    if(token!==session)return;
+    stop();
+    $('status').textContent='朗读失败，请尝试其他声音 · Try a different voice';
+  }
+  function speak(){
+    if(token!==session)return;
+    clearHighlight();
+    if(!parts.length){
+      if(kind!=='auto'||page===P.length-1)return stop();
+      timer=setTimeout(()=>{
+        if(token!==session)return;
+        page++;
+        render();
+        parts=storyParts();
+        speak();
+      },1600);
+      return;
+    }
+    const part=parts.shift();
+    // HeyGen narration: play the recorded line; on failure fall back to device speech for its sentences.
+    if(part.src){
+      clearTimeout(timer);
+      part.nodes.forEach(n=>n.classList.add('active'));
+      const next=()=>{
+        if(token!==session)return;
+        player.onended=player.onerror=null;
+        clearTimeout(timer);
+        const pause=parts[0]&&parts[0].key&&parts[0].key!==part.key?620:320;
+        timer=setTimeout(speak,pause);
+      };
+      const fallback=()=>{
+        if(token!==session)return;
+        player.onended=player.onerror=null;
+        clearHighlight();
+        parts.unshift(...part.fallback);
+        speak();
+      };
+      player.onended=next;
+      player.onerror=fallback;
+      player.src=part.src;
+      player.playbackRate=Number($('speed').value)/0.85;
+      player.play().catch(fallback);
+      return;
+    }
+    if(!supported){speak();return}
+    const [key,text,node]=part;
+    node?.classList.add('active');
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=languages[key];
+    u.rate=Number($('speed').value);
+    const voice=voices.find(v=>v.name===$(key).value&&v.lang.startsWith(key));
+    if(voice)u.voice=voice;
+    u.onend=()=>{
+      if(token!==session)return;
+      clearTimeout(timer);
+      timer=setTimeout(speak,320);
+    };
+    u.onerror=fail;
+    timer=setTimeout(fail,30000);
+    try{synth.speak(u)}catch{fail()}
+  }
+  speak();
+}
+function pair(zh,en){
+  return Object.entries({zh,en}).filter(([key])=>['both',key].includes($('mode').value));
+}
+function show(id,parts){
+  $(id).replaceChildren(...parts.map(([key,text])=>{
+    const span=document.createElement('span');
+    span.lang=key==='zh'?'zh-CN':'en';
+    span.textContent=text;
+    return span;
+  }));
+}
+function storyParts(){
+  // One recorded clip per language line: audio/zh0.mp3 … audio/en7.mp3
+  return [...$('story').querySelectorAll('p')].map(line=>{
+    const key=line.lang.slice(0,2),spans=[...line.children];
+    return {key,src:'audio/'+key+page+'.mp3',nodes:spans,fallback:spans.map(el=>[key,el.textContent,el])};
+  });
+}
+const dots=P.map((_,i)=>{
+  const dot=document.createElement('button');
+  dot.setAttribute('aria-label','第'+(i+1)+'页 · Page '+(i+1));
+  dot.onclick=()=>go(i);
+  $('dots').append(dot);
+  return dot;
+});
+function render(){
+  const p=P[page];
+  $('picture').src='images/s'+(page+1)+'.jpg';
+  $('count').textContent=(page+1)+' / '+P.length;
+  $('prev').disabled=page===0;
+  $('next').disabled=page===P.length-1;
+  $('end').hidden=page!==P.length-1;
+  dots.forEach((dot,i)=>i===page?dot.setAttribute('aria-current','page'):dot.removeAttribute('aria-current'));
+  $('story').replaceChildren();
+  for(const [key,text] of pair(p.zh.replaceAll('<br>',''),p.en)){
+    const line=document.createElement('p');
+    line.lang=key==='zh'?'zh-CN':'en';
+    for(const sentence of text.match(/[^。！.!?]+[。！.!?]*[”"]?\s*/g)||[text]){
+      const span=document.createElement('span');
+      span.textContent=sentence;
+      line.append(span);
+    }
+    $('story').append(line);
+  }
+  show('question',pair('咪咪问：'+p.q,'Mimi asks: '+p.qe));
+  const split=p.a.search(/[A-Za-z]/);
+  const answers=pair(p.a.slice(0,split),p.a.slice(split));
+  show('answer',answers);
+  $('answer').hidden=true;
+  $('ask').setAttribute('aria-expanded','false');
+  $('ask').onclick=()=>{
+    stop();
+    const open=$('answer').hidden;
+    $('answer').hidden=!open;
+    $('ask').setAttribute('aria-expanded',open);
+    if(open)play(answers.slice());
+  };
+  $('words').replaceChildren(...vocab[page].map(word=>{
+    const button=document.createElement('button');
+    const parts=pair(...word.split('|'));
+    button.textContent=parts.map(x=>x[1]).join(' · ');
+    button.disabled=!supported;
+    button.onclick=()=>play(parts.slice());
+    return button;
+  }));
+}
+function go(i){
+  stop();
+  page=Math.min(P.length-1,Math.max(0,i));
+  render();
+}
+$('read').onclick=$('art').onclick=()=>playing&&playing!=='auto'?stop():play(storyParts());
+$('auto').onclick=()=>playing==='auto'?stop():play(storyParts(),'auto');
+$('prev').onclick=()=>go(page-1);
+$('next').onclick=()=>go(page+1);
+$('again').onclick=()=>{go(0);$('book').scrollIntoView({block:'nearest'});$('read').focus()};
+addEventListener('keydown',e=>{
+  if(e.target.matches('select')||$('voices').open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight')go(page+1);
+  if(e.key==='ArrowLeft')go(page-1);
+  if(e.key==='Escape')stop();
+});
+let start;
+$('book').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+$('book').addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX;
+  const dy=e.changedTouches[0].clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){
+    if(e.cancelable)e.preventDefault();
+    go(page+(dx<0?1:-1));
+  }
+},{passive:false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render();
+</script></body></html>
