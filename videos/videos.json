@@ -1,0 +1,125 @@
+{
+ "_说明": "咪咪讲故事 · 12 本绘本的竖屏朗读视频（1080×1920，H.264 + AAC）。给小程序和网站用。重新生成：python3 tools/make_book_video.py BOOK_DIR videos/bookNN.mp4 NN 书名 提问页(从0数)。补了咪咪提问配音（audio/mimi_q_zhN.mp3 等）后重新生成，提问会自动用配音。",
+ "videos": [
+  {
+   "no": 1,
+   "title": "咪咪和小刺猬的黄色雨伞",
+   "book": ".",
+   "video": "videos/book01.mp4",
+   "duration": 111.2,
+   "size": 5588984,
+   "mimi_question_page": 2,
+   "mimi_question_voiced": true
+  },
+  {
+   "no": 2,
+   "title": "蓝色的海洋",
+   "book": "blue-ocean",
+   "video": "videos/book02.mp4",
+   "duration": 161.8,
+   "size": 7016627,
+   "mimi_question_page": 8,
+   "mimi_question_voiced": true
+  },
+  {
+   "no": 3,
+   "title": "红苹果的秘密",
+   "book": "red-apple",
+   "video": "videos/book03.mp4",
+   "duration": 155.9,
+   "size": 6521765,
+   "mimi_question_page": 8,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 4,
+   "title": "绿色的小花园",
+   "book": "green-garden",
+   "video": "videos/book04.mp4",
+   "duration": 140.3,
+   "size": 6287954,
+   "mimi_question_page": 7,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 5,
+   "title": "蝴蝶的彩色翅膀",
+   "book": "butterfly-wings",
+   "video": "videos/book05.mp4",
+   "duration": 145.7,
+   "size": 6345457,
+   "mimi_question_page": 2,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 6,
+   "title": "白雪真的只是白色吗",
+   "book": "white-snow",
+   "video": "videos/book06.mp4",
+   "duration": 148.1,
+   "size": 5725161,
+   "mimi_question_page": 5,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 7,
+   "title": "紫色的黄昏",
+   "book": "purple-dusk",
+   "video": "videos/book07.mp4",
+   "duration": 145.5,
+   "size": 5479224,
+   "mimi_question_page": 8,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 8,
+   "title": "寻找彩虹",
+   "book": "rainbow-search",
+   "video": "videos/book08.mp4",
+   "duration": 146.1,
+   "size": 5955444,
+   "mimi_question_page": 7,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 9,
+   "title": "湖水里的另一个世界",
+   "book": "lake-reflection",
+   "video": "videos/book09.mp4",
+   "duration": 146.1,
+   "size": 6002413,
+   "mimi_question_page": 2,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 10,
+   "title": "温暖的小屋",
+   "book": "warm-cabin",
+   "video": "videos/book10.mp4",
+   "duration": 140.2,
+   "size": 5507205,
+   "mimi_question_page": 7,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 11,
+   "title": "花儿们的音乐会",
+   "book": "flower-concert",
+   "video": "videos/book11.mp4",
+   "duration": 155.4,
+   "size": 6502505,
+   "mimi_question_page": 2,
+   "mimi_question_voiced": false
+  },
+  {
+   "no": 12,
+   "title": "美丽的世界",
+   "book": "beautiful-world",
+   "video": "videos/book12.mp4",
+   "duration": 145.1,
+   "size": 6201091,
+   "mimi_question_page": 6,
+   "mimi_question_voiced": false
+  }
+ ]
+}

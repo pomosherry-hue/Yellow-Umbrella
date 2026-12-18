@@ -41,3 +41,14 @@ Book 02 of the series: the little hedgehog and the blue ocean (colour: shades of
 - 绘本 12 · 美丽的世界 — [https://pomosherry-hue.github.io/Yellow-Umbrella/beautiful-world/](https://pomosherry-hue.github.io/Yellow-Umbrella/beautiful-world/)
 
 绘本 03–12 每册包含 `index.html`、`images/s1–s8.jpg` 和 `audio/`（中英文故事朗读 zh0–zh7、en0–en7，HeyGen 配音）；咪咪问答和词语卡片使用设备朗读。
+
+## 朗读视频 · Read-along videos（小程序 / 网站 / 视频号）
+
+12 本绘本各有一个竖屏朗读视频（1080×1920）：`videos/book01.mp4` … `videos/book12.mp4`，清单和时长在 `videos/videos.json`。
+每本：封面 → 8 页（先读中文、再读英文，读到的那段高亮）→ 咪咪问（问题、想一想、答案）→ 结尾。01、02 的咪咪问有配音，03–12 目前只有文字。
+
+重新生成某一本（例如补了咪咪提问配音后）：
+
+```
+python3 tools/make_book_video.py white-snow videos/book06.mp4 06 白雪真的只是白色吗 4
+```
