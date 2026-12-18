@@ -109,15 +109,17 @@ if QP >= 0:
     fq, fe = f(SANS, 72), f(SERIF, 58)
     p = f'{tmp}/q.png'; frame(img(QP), '', '', None, None, p, card=[('咪咪问', f(SANS, 54), GOLD), (q['q'], fq, INK), (q['qe'], fe, EN_OFF)])
     if voiced:
-        seg(p, [A(f'mimi_q_zh{QP}')], 0.5); seg(p, [A(f'mimi_q_en{QP}')], 0.3)
+        seg(p, [A(f'mimi_q_zh{QP}')], 0.5)
+        if os.path.exists(A(f'mimi_q_en{QP}')): seg(p, [A(f'mimi_q_en{QP}')], 0.3)
     else:
         seg(p, [], 4.0)
     p = f'{tmp}/think.png'; frame(img(QP), '', '', None, None, p, card=[('咪咪问', f(SANS, 54), GOLD), (q['q'], fq, INK), (q['qe'], fe, EN_OFF), ('想一想… Think…', f(SANS, 60), GOLD)])
     seg(p, [], 3.0)
     zh_a, en_a = re.match(r'([^A-Za-z]*)(.*)', q['a']).groups()
     p = f'{tmp}/a.png'; frame(img(QP), '', '', None, None, p, card=[('答案 · Answer', f(SANS, 54), GOLD), (zh_a.strip(), fq, INK), (en_a.strip(), fe, EN_OFF)])
-    if voiced:
-        seg(p, [A(f'mimi_a_zh{QP}')], 0.5); seg(p, [A(f'mimi_a_en{QP}')], 1.0)
+    ans = [n for n in (f'mimi_a_zh{QP}', f'mimi_a_en{QP}') if os.path.exists(A(n))] if voiced else []
+    if ans:
+        for n in ans: seg(p, [A(n)], 0.5 if n.startswith('mimi_a_zh') else 1.0)
     else:
         seg(p, [], 4.0)
 # ending card
